@@ -1,0 +1,99 @@
+<aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col transition-all duration-300">
+
+    <div class="h-16 px-5 border-b border-gray-200 flex items-center justify-between">
+
+        <h2 class="sidebar-text text-lg font-semibold whitespace-nowrap">
+            NthRevision
+        </h2>
+
+        <button id="sidebarToggle"
+                class="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-gray-100 transition">
+
+            <span class="material-icons text-gray-700">
+                menu
+            </span>
+
+        </button>
+
+    </div>
+
+    <nav class="flex-1 py-4">
+
+        <a href="/contest"
+           class="sidebar-link flex items-center gap-3 mx-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition">
+
+            <span class="material-icons text-gray-700">
+                sports_esports
+            </span>
+
+            <span class="sidebar-text text-gray-800">
+                Contest
+            </span>
+
+        </a>
+
+        <a href="/contest/history"
+           class="sidebar-link flex items-center gap-3 mx-3 mt-1 px-4 py-3 rounded-lg hover:bg-gray-100 transition">
+
+            <span class="material-icons text-gray-700">
+                history
+            </span>
+
+            <span class="sidebar-text text-gray-800">
+                History
+            </span>
+
+        </a>
+
+        <a href="/revision"
+           class="sidebar-link flex items-center gap-3 mx-3 mt-1 px-4 py-3 rounded-lg hover:bg-gray-100 transition">
+
+            <span class="material-icons text-gray-700">
+                menu_book
+            </span>
+
+            <span class="sidebar-text text-gray-800">
+                Revision
+            </span>
+
+        </a>
+
+        <a href="/profile"
+           class="sidebar-link flex items-center gap-3 mx-3 mt-1 px-4 py-3 rounded-lg hover:bg-gray-100 transition">
+
+            <span class="material-icons text-gray-700">
+                person
+            </span>
+
+            <span class="sidebar-text text-gray-800">
+                Profile
+            </span>
+
+        </a>
+
+    </nav>
+
+    <div class="border-t border-gray-200 p-3">
+
+        <form action="/auth/logout" method="POST">
+
+            <button type="submit"
+                    class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition">
+
+                <span class="material-icons">
+                    logout
+                </span>
+
+                <span class="sidebar-text">
+                    Logout
+                </span>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+<script src="/js/sidebar.js"></script>

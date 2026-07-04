@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Profile</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <%- include("../partials/sidebar") %>
+
+        <main class="flex-1 overflow-y-auto">
+
+            <div class="max-w-7xl mx-auto px-8 py-8">
+
+                <div class="mb-8">
+
+                    <h1 class="text-3xl font-semibold text-gray-900">
+                        Profile
+                    </h1>
+
+                    <p class="mt-2 text-gray-500">
+                        Manage your account and track your contest performance.
+                    </p>
+
+                </div>
+
+                <% if(error){ %>
+
+                    <div class="mb-8 rounded-lg border border-red-200 bg-red-50 p-4">
+
+                        <p class="font-medium text-red-700">
+
+                            <% if(error === "invalid"){ %>
+
+                                Invalid Codeforces handle.
+
+                            <% } else if(error === "handleAlreadyUsed"){ %>
+
+                                This Codeforces handle is already linked to another account.
+
+                            <% } else { %>
+
+                                Something went wrong.
+
+                            <% } %>
+
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+                <%- include("./components/profileCard") %>
+
+                <div class="mt-8">
+
+                    <%- include("./components/stats") %>
+
+                </div>
+
+                <div class="mt-8">
+
+                    <%- include("./components/graph") %>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="/js/profile.js"></script>
+
+</body>
+
+</html>

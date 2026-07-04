@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contest</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex h-screen">
+
+    <%- include("../partials/sidebar") %>
+
+    <main class="flex-1 overflow-y-auto">
+
+        <div class="max-w-7xl mx-auto px-8 py-8">
+
+            <div class="mb-8">
+
+                <h1 class="text-4xl font-bold text-gray-900">
+                    Contest
+                </h1>
+
+                <p class="mt-2 text-gray-500">
+                    Create a virtual contest and track your progress.
+                </p>
+
+            </div>
+
+            <%- include("./components/stats") %>
+
+            <% if (pageState === "generate") { %>
+
+                <%- include("./components/generateForm") %>
+
+            <% } %>
+
+            <% if (pageState === "generated") { %>
+
+                <%- include("./components/generatedCard") %>
+
+            <% } %>
+
+            <% if (pageState === "running") { %>
+
+                <%- include("./components/runningCard") %>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

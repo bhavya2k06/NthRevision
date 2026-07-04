@@ -1,0 +1,168 @@
+<div class="bg-white border border-gray-200 rounded-xl p-8 mt-8">
+
+    <h2 class="text-2xl font-semibold text-gray-900">
+        Create a Contest
+    </h2>
+
+    <p class="mt-2 text-gray-500">
+        Choose the contest settings and we'll pick the problems for you.
+    </p>
+
+    <form action="/contest/generate" method="POST" id="contestForm" class="mt-8">
+
+        <div class="mb-6">
+
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+                Contest Name
+            </label>
+
+            <input
+                type="text"
+                name="contestName"
+                placeholder="Weekend Practice"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+            <div>
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Number of Problems
+                </label>
+
+                <select
+                    name="problemCount"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+                    <% for(let i=2;i<=10;i++){ %>
+
+                        <option value="<%= i %>" <%= i===4 ? "selected" : "" %>>
+                            <%= i %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Duration
+                </label>
+
+                <select
+                    name="duration"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+                    <option value="60">60 Minutes</option>
+                    <option value="90">90 Minutes</option>
+                    <option value="120" selected>120 Minutes</option>
+                    <option value="150">150 Minutes</option>
+                    <option value="180">180 Minutes</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+            <div>
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Minimum Rating
+                </label>
+
+                <select
+                    name="minRating"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+                    <% for(let i=800;i<=3500;i+=100){ %>
+
+                        <option value="<%= i %>">
+                            <%= i %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Maximum Rating
+                </label>
+
+                <select
+                    name="maxRating"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+                    <% for(let i=800;i<=3500;i+=100){ %>
+
+                        <option value="<%= i %>" <%= i===1600 ? "selected" : "" %>>
+                            <%= i %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="mb-8">
+
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+                Topics
+            </label>
+
+            <input
+                id="topicSearch"
+                type="text"
+                placeholder="Search topics"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+            <div
+                id="selectedTopics"
+                class="flex flex-wrap gap-2 mt-4 mb-4">
+
+            </div>
+
+            <div
+                id="topicContainer"
+                class="h-72 overflow-y-auto rounded-lg border border-gray-300 p-4 grid grid-cols-3 gap-2 text-sm">
+
+            </div>
+
+            <input
+                type="hidden"
+                id="topicsInput"
+                name="topics">
+
+        </div>
+
+        <div class="flex justify-end">
+
+            <button
+                type="submit"
+                class="px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition">
+
+                Generate Contest
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script src="/js/multiselect.js"></script>

@@ -1,0 +1,133 @@
+<div class="bg-white border border-gray-200 rounded-xl p-8 mt-8">
+
+    <div class="flex items-center justify-between">
+
+        <div>
+
+            <h2 class="text-2xl font-semibold text-gray-900">
+                <%= contest.contestName %>
+            </h2>
+
+            <p class="mt-2 text-gray-500">
+                Your contest is ready. Start whenever you're ready.
+            </p>
+
+        </div>
+
+        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium">
+            Ready
+        </span>
+
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+
+        <div class="border border-gray-200 rounded-lg p-5">
+
+            <p class="text-sm text-gray-500">
+                Problems
+            </p>
+
+            <h3 class="mt-2 text-3xl font-semibold">
+                <%= contest.problems.length %>
+            </h3>
+
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-5">
+
+            <p class="text-sm text-gray-500">
+                Duration
+            </p>
+
+            <h3 class="mt-2 text-3xl font-semibold">
+                <%= contest.duration %> min
+            </h3>
+
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-5">
+
+            <p class="text-sm text-gray-500">
+                Minimum Rating
+            </p>
+
+            <h3 class="mt-2 text-3xl font-semibold">
+                <%= Math.min(...contest.problems.map(p => p.rating)) %>
+            </h3>
+
+        </div>
+
+        <div class="border border-gray-200 rounded-lg p-5">
+
+            <p class="text-sm text-gray-500">
+                Maximum Rating
+            </p>
+
+            <h3 class="mt-2 text-3xl font-semibold">
+                <%= Math.max(...contest.problems.map(p => p.rating)) %>
+            </h3>
+
+        </div>
+
+    </div>
+
+    <div class="mt-8">
+
+        <h3 class="text-lg font-semibold text-gray-900">
+            Topics
+        </h3>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+
+            <%
+                const tags = [...new Set(contest.problems.flatMap(problem => problem.tags))];
+
+                tags.forEach(tag => {
+            %>
+
+                <span class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-sm">
+                    <%= tag %>
+                </span>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+    <div class="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-4">
+
+        <p class="text-sm text-gray-600">
+            Problem names will be visible after you start the contest.
+        </p>
+
+    </div>
+
+    <div class="flex justify-end gap-4 mt-8">
+
+        <form action="/contest/discard/<%= contest._id %>" method="POST">
+
+            <button
+                class="px-6 py-3 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
+
+                Discard
+
+            </button>
+
+        </form>
+
+        <form action="/contest/start/<%= contest._id %>" method="POST">
+
+            <button
+                class="px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition">
+
+                Start Contest
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

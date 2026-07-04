@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contest History</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+          rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <%- include("../partials/sidebar") %>
+
+        <main class="flex-1 p-8">
+
+            <div class="mb-8">
+
+                <h1 class="text-3xl font-semibold text-gray-900">
+                    Contest History
+                </h1>
+
+                <p class="mt-2 text-gray-500">
+                    Review your completed virtual contests.
+                </p>
+
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-xl p-5 mb-8">
+
+                <div class="relative">
+
+                    <span class="material-icons absolute left-3 top-3 text-gray-400">
+                        search
+                    </span>
+
+                    <input
+                        id="searchContest"
+                        type="text"
+                        placeholder="Search contests..."
+                        class="w-full rounded-lg border border-gray-300 py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-gray-300">
+
+                </div>
+
+            </div>
+
+            <%- include("./components/historyTable") %>
+
+        </main>
+
+    </div>
+
+    <script src="/js/history.js"></script>
+
+</body>
+
+</html>

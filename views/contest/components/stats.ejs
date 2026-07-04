@@ -1,0 +1,128 @@
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+        <div class="flex items-start justify-between">
+
+            <div>
+
+                <p class="text-sm text-gray-500">
+                    Status
+                </p>
+
+                <h2 class="mt-2 text-2xl font-semibold text-gray-900">
+
+                    <% if(pageState === "generate"){ %>
+                        No Active
+                    <% } %>
+
+                    <% if(pageState === "generated"){ %>
+                        Ready
+                    <% } %>
+
+                    <% if(pageState === "running"){ %>
+                        Running
+                    <% } %>
+
+                </h2>
+
+            </div>
+
+            <span class="material-icons text-gray-400 text-2xl">
+                radio_button_unchecked
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+        <div class="flex items-start justify-between">
+
+            <div>
+
+                <p class="text-sm text-gray-500">
+                    Problems
+                </p>
+
+                <h2 class="mt-2 text-2xl font-semibold text-gray-900">
+                    <%= contest ? contest.problems.length : 0 %>
+                </h2>
+
+            </div>
+
+            <span class="material-icons text-gray-500 text-2xl">
+                format_list_bulleted
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+        <div class="flex items-start justify-between">
+
+            <div>
+
+                <p class="text-sm text-gray-500">
+                    Duration
+                </p>
+
+                <h2 class="mt-2 text-2xl font-semibold text-gray-900">
+
+                    <% if(contest){ %>
+                        <%= contest.duration %> min
+                    <% } else { %>
+                        --
+                    <% } %>
+
+                </h2>
+
+            </div>
+
+            <span class="material-icons text-gray-500 text-2xl">
+                schedule
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl p-5">
+
+        <div class="flex items-start justify-between">
+
+            <div>
+
+                <p class="text-sm text-gray-500">
+                    Rating
+                </p>
+
+                <h2 class="mt-2 text-2xl font-semibold text-gray-900">
+
+                    <% if(contest){ %>
+
+                        <%= Math.min(...contest.problems.map(p => p.rating)) %> -
+                        <%= Math.max(...contest.problems.map(p => p.rating)) %>
+
+                    <% } else { %>
+
+                        --
+
+                    <% } %>
+
+                </h2>
+
+            </div>
+
+            <span class="material-icons text-gray-500 text-2xl">
+                bar_chart
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
