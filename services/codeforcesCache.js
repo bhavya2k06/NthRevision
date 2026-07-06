@@ -3,9 +3,6 @@ const axios = require("axios");
 const ProblemCache = require("../models/ProblemCache");
 const CacheInfo = require("../models/CacheInfo");
 
-// ======================================================
-// Check whether cache needs refresh
-// ======================================================
 let isRefreshing = false;
 const needsRefresh = async () => {
 
@@ -13,7 +10,6 @@ const needsRefresh = async () => {
         key: "problemCache"
     });
 
-    // First Time
     if (!cache) {
         return true;
     }
@@ -29,10 +25,6 @@ const diff =
     return diff >= 24 * 60 * 60 * 1000;
 
 };
-
-// ======================================================
-// Refresh Problem Cache
-// ======================================================
 
 const refreshProblemCache = async () => {
 
@@ -117,9 +109,7 @@ for (let i = 0; i < operations.length; i += BATCH_SIZE) {
 
 };
 
-// ======================================================
-// Public Function
-// ======================================================
+
 
 const ensureProblemCache = async () => {
 

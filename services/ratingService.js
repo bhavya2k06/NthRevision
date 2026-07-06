@@ -26,9 +26,6 @@ const calculateVPR = (contest) => {
 
     }
 
-    // ==========================
-    // Average Solved Rating
-    // ==========================
 
     const avgSolvedRating =
 
@@ -40,19 +37,12 @@ const calculateVPR = (contest) => {
 
         ) / solvedProblems.length;
 
-    // ==========================
-    // Completion
-    // ==========================
 
     const completion =
 
         solvedProblems.length /
 
         totalProblems;
-
-    // ==========================
-    // Speed
-    // ==========================
 
     let lastAccepted = contest.startedAt;
 
@@ -105,10 +95,6 @@ const calculateVPR = (contest) => {
         )
 
     );
-
-    // ==========================
-    // Final VPR
-    // ==========================
 
     let vpr =
 

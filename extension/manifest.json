@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "CP Revision Tracker",
+  "name": "NthRevision",
   "description": "Save Codeforces, LeetCode and AtCoder problems to revision sheets.",
   "version": "1.0.0",
 
@@ -20,7 +20,7 @@
   ],
 
   "host_permissions": [
-    "http://localhost:3000/*",
+    "https://nth-revision.onrender.com/*",
     "https://codeforces.com/*",
     "https://leetcode.com/*",
     "https://atcoder.jp/*"

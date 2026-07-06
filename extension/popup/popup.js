@@ -23,7 +23,7 @@ const hintInput = document.getElementById("hint");
 const addBtn = document.getElementById("add-btn");
 const message = document.getElementById("message");
 
-const API = "http://localhost:3000/api";
+const API = "https://nth-revision.onrender.com/api";
 
 let currentProblem = null;
 
@@ -293,7 +293,7 @@ signupLink.addEventListener("click", e => {
 
     chrome.tabs.create({
 
-        url: "http://localhost:3000/auth/signup"
+        url: "https://nth-revision.onrender.com/auth/signup"
 
     });
 

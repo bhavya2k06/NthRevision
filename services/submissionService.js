@@ -18,28 +18,42 @@ const updateContestStatus = async (contest, codeforcesHandle) => {
 
         const submissions = response.data.result;
 
+        const solved = new Map();
+
+        for (const submission of submissions) {
+
+            if (
+                submission.verdict !== "OK" ||
+                !contest.startedAt ||
+                new Date(submission.creationTimeSeconds * 1000) < contest.startedAt
+            ) {
+                continue;
+            }
+
+            const key = `${submission.problem.contestId}-${submission.problem.index}`;
+
+            if (!solved.has(key)) {
+
+                solved.set(
+                    key,
+                    new Date(submission.creationTimeSeconds * 1000)
+                );
+
+            }
+
+        }
+
         for (const problem of contest.problems) {
 
             problem.accepted = false;
             problem.acceptedAt = null;
 
-            for (const submission of submissions) {
+            const key = `${problem.contestId}-${problem.index}`;
 
-                if (
-                    submission.verdict === "OK" &&
-                    submission.problem.contestId === problem.contestId &&
-                    submission.problem.index === problem.index &&
-                    contest.startedAt &&
-                    new Date(submission.creationTimeSeconds * 1000) >= contest.startedAt
-                ) {
+            if (solved.has(key)) {
 
-                    problem.accepted = true;
-                    problem.acceptedAt = new Date(
-                        submission.creationTimeSeconds * 1000
-                    );
-
-                    break;
-                }
+                problem.accepted = true;
+                problem.acceptedAt = solved.get(key);
 
             }
 
