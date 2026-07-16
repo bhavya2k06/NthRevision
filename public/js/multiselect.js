@@ -1,5 +1,4 @@
 const ALL_TOPICS = [
-
     "implementation",
     "math",
     "greedy",
@@ -32,8 +31,7 @@ const ALL_TOPICS = [
     "expression parsing",
     "matrices",
     "schedules",
-    "string suffix structures"
-
+    "string suffix structures",
 ];
 
 const topicContainer = document.getElementById("topicContainer");
@@ -44,17 +42,13 @@ const hiddenInput = document.getElementById("topicsInput");
 let selected = [];
 
 function updateHiddenInput() {
-
     hiddenInput.value = selected.join(",");
-
 }
 
 function renderSelected() {
-
     selectedTopics.innerHTML = "";
 
-    selected.forEach(topic => {
-
+    selected.forEach((topic) => {
         const chip = document.createElement("div");
 
         chip.className =
@@ -68,39 +62,30 @@ function renderSelected() {
         `;
 
         chip.querySelector("button").onclick = () => {
-
-            selected = selected.filter(t => t !== topic);
+            selected = selected.filter((t) => t !== topic);
 
             renderTopics(searchBox.value);
 
             renderSelected();
 
             updateHiddenInput();
-
         };
 
         selectedTopics.appendChild(chip);
-
     });
-
 }
 
 function renderTopics(filter = "") {
-
     topicContainer.innerHTML = "";
 
-    ALL_TOPICS
-        .filter(topic =>
-            topic.toLowerCase().includes(filter.toLowerCase())
-        )
-        .forEach(topic => {
+    ALL_TOPICS.filter((topic) =>
+        topic.toLowerCase().includes(filter.toLowerCase()),
+    ).forEach((topic) => {
+        const row = document.createElement("label");
 
-            const row = document.createElement("label");
+        row.className = "flex items-center gap-2 cursor-pointer";
 
-            row.className =
-                "flex items-center gap-2 cursor-pointer";
-
-            row.innerHTML = `
+        row.innerHTML = `
                 <input
                     type="checkbox"
                     ${selected.includes(topic) ? "checked" : ""}
@@ -108,40 +93,26 @@ function renderTopics(filter = "") {
                 <span>${topic}</span>
             `;
 
-            row.querySelector("input").onchange = function () {
-
-                if (this.checked) {
-
-                    if (!selected.includes(topic)) {
-
-                        selected.push(topic);
-
-                    }
-
+        row.querySelector("input").onchange = function () {
+            if (this.checked) {
+                if (!selected.includes(topic)) {
+                    selected.push(topic);
                 }
+            } else {
+                selected = selected.filter((t) => t !== topic);
+            }
 
-                else {
+            renderSelected();
 
-                    selected = selected.filter(t => t !== topic);
+            updateHiddenInput();
+        };
 
-                }
-
-                renderSelected();
-
-                updateHiddenInput();
-
-            };
-
-            topicContainer.appendChild(row);
-
-        });
-
+        topicContainer.appendChild(row);
+    });
 }
 
 searchBox.addEventListener("input", () => {
-
     renderTopics(searchBox.value);
-
 });
 
 renderTopics();

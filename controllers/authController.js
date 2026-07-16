@@ -16,7 +16,7 @@ const signup = async (req, res) => {
 
         if (!username || !email || !password) {
             return res.status(400).render("auth/signup", {
-                error: "Please fill all fields"
+                error: "Please fill all fields",
             });
         }
 
@@ -24,7 +24,7 @@ const signup = async (req, res) => {
 
         if (existingUser) {
             return res.status(400).render("auth/signup", {
-                error: "Email already registered"
+                error: "Email already registered",
             });
         }
 
@@ -33,7 +33,7 @@ const signup = async (req, res) => {
         const user = await User.create({
             username,
             email,
-            password: hashedPassword
+            password: hashedPassword,
         });
 
         const token = generateToken(user._id);
@@ -42,146 +42,99 @@ const signup = async (req, res) => {
             httpOnly: true,
             maxAge: 7 * 24 * 60 * 60 * 1000,
             sameSite: "lax",
-            secure: false // change to process.env.NODE_ENV === "production" later
+            secure: false,
         });
 
         return res.redirect("/contest");
-
     } catch (error) {
         return res.status(500).render("auth/signup", {
-            error: error.message
+            error: error.message,
         });
     }
 };
 
 const login = async (req, res) => {
-
     try {
-
         const { email, password } = req.body;
 
         if (!email || !password) {
-
             if (req.originalUrl.startsWith("/api")) {
-
                 return res.status(400).json({
-
-                    message: "Please fill all fields"
-
+                    message: "Please fill all fields",
                 });
-
             }
 
             return res.status(400).render("auth/login", {
-
-                error: "Please fill all fields"
-
+                error: "Please fill all fields",
             });
-
         }
 
         const user = await User.findOne({ email });
 
         if (!user) {
-
             if (req.originalUrl.startsWith("/api")) {
-
                 return res.status(400).json({
-
-                    message: "User not found"
-
+                    message: "User not found",
                 });
-
             }
 
             return res.status(400).render("auth/login", {
-
-                error: "User not found"
-
+                error: "User not found",
             });
-
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
-
             if (req.originalUrl.startsWith("/api")) {
-
                 return res.status(400).json({
-
-                    message: "Invalid password"
-
+                    message: "Invalid password",
                 });
-
             }
 
             return res.status(400).render("auth/login", {
-
-                error: "Invalid password"
-
+                error: "Invalid password",
             });
-
         }
 
         const token = generateToken(user._id);
 
         if (req.originalUrl.startsWith("/api")) {
-
             return res.json({
-
                 token,
 
                 user: {
-
                     id: user._id,
 
                     username: user.username,
 
-                    email: user.email
-
-                }
-
+                    email: user.email,
+                },
             });
-
         }
 
         res.cookie("token", token, {
-
             httpOnly: true,
 
             maxAge: 7 * 24 * 60 * 60 * 1000,
 
             sameSite: "lax",
 
-            secure: false
-
+            secure: false,
         });
 
         return res.redirect("/contest");
-
-    }
-
-    catch (error) {
-
+    } catch (error) {
         if (req.originalUrl.startsWith("/api")) {
-
             return res.status(500).json({
-
-                message: error.message
-
+                message: error.message,
             });
-
         }
 
         return res.status(500).render("auth/login", {
-
-            error: error.message
-
+            error: error.message,
         });
-
     }
-
 };
 
 const logout = (req, res) => {
@@ -194,5 +147,5 @@ module.exports = {
     getLogin,
     signup,
     login,
-    logout
+    logout,
 };

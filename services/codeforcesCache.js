@@ -5,58 +5,44 @@ const CacheInfo = require("../models/CacheInfo");
 
 let isRefreshing = false;
 const needsRefresh = async () => {
-
     const cache = await CacheInfo.findOne({
-        key: "problemCache"
+        key: "problemCache",
     });
 
-    if (!cache) {
+    if (!cache || !cache.lastUpdated) {
         return true;
     }
 
-    if (!cache || !cache.lastUpdated) {
-    return true;
-}
-
-const diff =
-    Date.now() -
-    cache.lastUpdated.getTime();
+    const diff = Date.now() - cache.lastUpdated.getTime();
 
     return diff >= 24 * 60 * 60 * 1000;
-
 };
 
 const refreshProblemCache = async () => {
-
     console.log("Refreshing Codeforces Problem Cache...");
 
     const response = await axios.get(
-        "https://codeforces.com/api/problemset.problems"
+        "https://codeforces.com/api/problemset.problems",
     );
 
     if (response.data.status !== "OK") {
         throw new Error("Unable to fetch Codeforces Problems");
     }
 
-    const problems = response.data.result.problems
-        .filter(problem => problem.rating);
+    const problems = response.data.result.problems.filter(
+        (problem) => problem.rating,
+    );
 
-    const operations = problems.map(problem => ({
-
+    const operations = problems.map((problem) => ({
         updateOne: {
-
             filter: {
-
                 contestId: problem.contestId,
 
-                index: problem.index
-
+                index: problem.index,
             },
 
             update: {
-
                 $set: {
-
                     contestId: problem.contestId,
 
                     index: problem.index,
@@ -65,54 +51,40 @@ const refreshProblemCache = async () => {
 
                     rating: problem.rating,
 
-                    tags: problem.tags
-
-                }
-
+                    tags: problem.tags,
+                },
             },
 
-            upsert: true
-
-        }
-
+            upsert: true,
+        },
     }));
 
     const BATCH_SIZE = 1000;
 
-for (let i = 0; i < operations.length; i += BATCH_SIZE) {
-
-    await ProblemCache.bulkWrite(
-        operations.slice(i, i + BATCH_SIZE)
-    );
-
-}
+    for (let i = 0; i < operations.length; i += BATCH_SIZE) {
+        await ProblemCache.bulkWrite(operations.slice(i, i + BATCH_SIZE));
+    }
     await CacheInfo.findOneAndUpdate(
-
         {
-            key: "problemCache"
+            key: "problemCache",
         },
 
         {
             key: "problemCache",
 
-            lastUpdated: new Date()
+            lastUpdated: new Date(),
         },
 
         {
             upsert: true,
-            new: true
-        }
-
+            new: true,
+        },
     );
 
     console.log("Problem Cache Updated");
-
 };
 
-
-
 const ensureProblemCache = async () => {
-
     if (!(await needsRefresh())) {
         return;
     }
@@ -122,27 +94,18 @@ const ensureProblemCache = async () => {
     }
 
     try {
-
         isRefreshing = true;
 
         await refreshProblemCache();
-
-    }
-
-    finally {
-
+    } finally {
         isRefreshing = false;
-
     }
-
 };
 
 module.exports = {
-
     ensureProblemCache,
 
     refreshProblemCache,
 
-    needsRefresh
-
+    needsRefresh,
 };

@@ -1,7 +1,6 @@
 const jwt = require("jsonwebtoken");
 
 const guest = (req, res, next) => {
-
     const token = req.cookies.token;
 
     if (!token) {
@@ -9,17 +8,12 @@ const guest = (req, res, next) => {
     }
 
     try {
-
         jwt.verify(token, process.env.JWT_SECRET);
 
         return res.redirect("/contest");
-
     } catch (error) {
-
         return next();
-
     }
-
 };
 
 module.exports = guest;

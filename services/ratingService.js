@@ -1,17 +1,12 @@
 const calculateVPR = (contest) => {
-
     const totalProblems = contest.problems.length;
 
     const solvedProblems = contest.problems.filter(
-
-        problem => problem.accepted
-
+        (problem) => problem.accepted,
     );
 
     if (solvedProblems.length === 0) {
-
         return {
-
             vpr: 800,
 
             solvedCount: 0,
@@ -20,106 +15,52 @@ const calculateVPR = (contest) => {
 
             avgSolvedRating: 0,
 
-            speed: 0
-
+            speed: 0,
         };
-
     }
 
-
     const avgSolvedRating =
-
         solvedProblems.reduce(
-
             (sum, problem) => sum + problem.rating,
 
-            0
-
+            0,
         ) / solvedProblems.length;
 
-
-    const completion =
-
-        solvedProblems.length /
-
-        totalProblems;
+    const completion = solvedProblems.length / totalProblems;
 
     let lastAccepted = contest.startedAt;
 
-    solvedProblems.forEach(problem => {
-
-        if (
-
-            problem.acceptedAt &&
-
-            problem.acceptedAt > lastAccepted
-
-        ) {
-
+    solvedProblems.forEach((problem) => {
+        if (problem.acceptedAt && problem.acceptedAt > lastAccepted) {
             lastAccepted = problem.acceptedAt;
-
         }
-
     });
 
     let timeTakenMinutes = contest.duration;
 
     if (contest.startedAt && lastAccepted) {
-
-        timeTakenMinutes =
-
-            (
-
-                lastAccepted -
-
-                contest.startedAt
-
-            ) /
-
-            (1000 * 60);
-
+        timeTakenMinutes = (lastAccepted - contest.startedAt) / (1000 * 60);
     }
 
     const speed = Math.max(
-
         0,
 
-        1 -
-
-        (
-
-            timeTakenMinutes /
-
-            contest.duration
-
-        )
-
+        1 - timeTakenMinutes / contest.duration,
     );
 
-    let vpr =
-
-        avgSolvedRating +
-
-        200 * (completion - 0.5) +
-
-        100 * speed;
+    let vpr = avgSolvedRating + 200 * (completion - 0.5) + 100 * speed;
 
     vpr = Math.max(
-
         800,
 
         Math.min(
-
             3500,
 
-            vpr
-
-        )
-
+            vpr,
+        ),
     );
 
     return {
-
         vpr: Math.round(vpr),
 
         solvedCount: solvedProblems.length,
@@ -128,48 +69,26 @@ const calculateVPR = (contest) => {
 
         avgSolvedRating,
 
-        speed
-
+        speed,
     };
-
 };
 
 const updateVirtualRating = (
-
     oldRating,
 
-    vpr
-
+    vpr,
 ) => {
-
-    const newRating =
-
-        Math.round(
-
-            oldRating * 0.8 +
-
-            vpr * 0.2
-
-        );
+    const newRating = Math.round(oldRating * 0.8 + vpr * 0.2);
 
     return {
-
         newRating,
 
-        ratingChange:
-
-            newRating -
-
-            oldRating
-
+        ratingChange: newRating - oldRating,
     };
-
 };
 
 module.exports = {
-
     calculateVPR,
 
-    updateVirtualRating
-
+    updateVirtualRating,
 };

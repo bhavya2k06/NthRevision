@@ -5,21 +5,19 @@ const router = express.Router();
 const protect = require("../middleware/authMiddleware");
 
 const {
-
     getContestPage,
     generateContest,
     startContest,
     getRunningContest,
     completeContest,
-    discardContest
-
+    discardContest,
 } = require("../controllers/contestController");
 
 router.use(protect);
 
 const {
     getContestHistory,
-    getContestDetails
+    getContestDetails,
 } = require("../controllers/HistoryController");
 router.get("/", getContestPage);
 router.get("/history", getContestHistory);
@@ -29,8 +27,6 @@ router.get("/history/:id", getContestDetails);
 router.post("/generate", generateContest);
 
 router.post("/start/:id", startContest);
-
-
 
 router.post("/complete/:id", completeContest);
 

@@ -1,70 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
 
-<head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+        <title>Contest</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>
 
-    <title>Contest</title>
+        <link
+            href="https://fonts.googleapis.com/icon?family=Material+Icons"
+            rel="stylesheet"
+        />
+    </head>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <body class="bg-gray-100">
+        <div class="flex h-screen">
+            <%- include("../partials/sidebar") %>
 
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet">
+            <main class="flex-1 overflow-y-auto">
+                <div class="max-w-7xl mx-auto px-8 py-8">
+                    <div class="mb-8">
+                        <h1 class="text-4xl font-bold text-gray-900">
+                            Contest
+                        </h1>
 
-</head>
+                        <p class="mt-2 text-gray-500">
+                            Create a virtual contest and track your progress.
+                        </p>
+                    </div>
 
-<body class="bg-gray-100">
+                    <%- include("./components/stats") %>
 
-<div class="flex h-screen">
+                    <% if (pageState === "generate") { %>
 
-    <%- include("../partials/sidebar") %>
+                    <%- include("./components/generateForm") %>
 
-    <main class="flex-1 overflow-y-auto">
+                    <% } %>
 
-        <div class="max-w-7xl mx-auto px-8 py-8">
+                    <% if (pageState === "generated") { %>
 
-            <div class="mb-8">
+                    <%- include("./components/generatedCard") %>
 
-                <h1 class="text-4xl font-bold text-gray-900">
-                    Contest
-                </h1>
+                    <% } %>
 
-                <p class="mt-2 text-gray-500">
-                    Create a virtual contest and track your progress.
-                </p>
+                    <% if (pageState === "running") { %>
 
-            </div>
+                    <%- include("./components/runningCard") %>
 
-            <%- include("./components/stats") %>
-
-            <% if (pageState === "generate") { %>
-
-                <%- include("./components/generateForm") %>
-
-            <% } %>
-
-            <% if (pageState === "generated") { %>
-
-                <%- include("./components/generatedCard") %>
-
-            <% } %>
-
-            <% if (pageState === "running") { %>
-
-                <%- include("./components/runningCard") %>
-
-            <% } %>
-
+                    <% } %>
+                </div>
+            </main>
         </div>
-
-    </main>
-
-</div>
-
-</body>
-
+    </body>
 </html>

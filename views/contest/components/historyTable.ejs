@@ -1,168 +1,157 @@
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
-
     <% if (contests.length === 0) { %>
 
-        <div class="py-20 text-center">
+    <div class="py-20 text-center">
+        <span class="material-icons text-6xl text-gray-300"> history </span>
 
-            <span class="material-icons text-6xl text-gray-300">
-                history
-            </span>
+        <h2 class="mt-4 text-2xl font-semibold text-gray-800">
+            No contests yet
+        </h2>
 
-            <h2 class="mt-4 text-2xl font-semibold text-gray-800">
-                No contests yet
-            </h2>
+        <p class="mt-2 text-gray-500">
+            Complete a virtual contest to see your history here.
+        </p>
 
-            <p class="mt-2 text-gray-500">
-                Complete a virtual contest to see your history here.
-            </p>
-
-            <a href="/contest"
-               class="inline-block mt-6 px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition">
-
-                Create Contest
-
-            </a>
-
-        </div>
+        <a
+            href="/contest"
+            class="inline-block mt-6 px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition"
+        >
+            Create Contest
+        </a>
+    </div>
 
     <% } else { %>
 
-        <table class="w-full">
+    <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th
+                    class="px-6 py-4 text-left text-sm font-semibold text-gray-600"
+                >
+                    Contest
+                </th>
 
-            <thead class="bg-gray-50 border-b border-gray-200">
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Solved
+                </th>
 
-                <tr>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    VPR
+                </th>
 
-                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
-                        Contest
-                    </th>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Rating
+                </th>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Solved
-                    </th>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Current
+                </th>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        VPR
-                    </th>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Duration
+                </th>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Rating
-                    </th>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Date
+                </th>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Current
-                    </th>
+                <th
+                    class="px-6 py-4 text-center text-sm font-semibold text-gray-600"
+                >
+                    Details
+                </th>
+            </tr>
+        </thead>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Duration
-                    </th>
+        <tbody>
+            <% contests.forEach(contest => { %>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Date
-                    </th>
+            <tr class="history-row border-b border-gray-100 hover:bg-gray-50">
+                <td class="px-6 py-5">
+                    <h3 class="font-semibold text-gray-900 contest-name">
+                        <%= contest.contestName %>
+                    </h3>
 
-                    <th class="px-6 py-4 text-center text-sm font-semibold text-gray-600">
-                        Details
-                    </th>
+                    <p class="mt-1 text-sm text-gray-500">
+                        <%= contest.problems.length %> Problems
+                    </p>
+                </td>
 
-                </tr>
+                <td class="px-6 py-5 text-center">
+                    <div class="font-semibold">
+                        <%= contest.problems.filter(p => p.accepted).length %> /
+                        <%= contest.problems.length %>
+                    </div>
 
-            </thead>
+                    <p class="mt-1 text-xs text-gray-500">
+                        Avg: <%= contest.avgSolvedRating ?
+                        Math.round(contest.avgSolvedRating) : "-" %>
+                    </p>
+                </td>
 
-            <tbody>
+                <td class="px-6 py-5 text-center">
+                    <span class="font-semibold text-gray-900">
+                        <%= contest.vpr %>
+                    </span>
+                </td>
 
-                <% contests.forEach(contest => { %>
+                <td class="px-6 py-5 text-center">
+                    <% if (contest.ratingChange > 0) { %>
 
-                    <tr class="history-row border-b border-gray-100 hover:bg-gray-50">
+                    <span class="font-semibold text-green-600">
+                        +<%= contest.ratingChange %>
+                    </span>
 
-                        <td class="px-6 py-5">
+                    <% } else if (contest.ratingChange < 0) { %>
 
-                            <h3 class="font-semibold text-gray-900 contest-name">
-                                <%= contest.contestName %>
-                            </h3>
+                    <span class="font-semibold text-red-600">
+                        <%= contest.ratingChange %>
+                    </span>
 
-                            <p class="mt-1 text-sm text-gray-500">
-                                <%= contest.problems.length %> Problems
-                            </p>
+                    <% } else { %>
 
-                        </td>
+                    <span class="text-gray-600"> 0 </span>
 
-                        <td class="px-6 py-5 text-center">
+                    <% } %>
+                </td>
 
-                            <div class="font-semibold">
-                                <%= contest.problems.filter(p => p.accepted).length %> /
-                                <%= contest.problems.length %>
-                            </div>
+                <td class="px-6 py-5 text-center font-semibold text-gray-900">
+                    <%= contest.newRating %>
+                </td>
 
-                            <p class="mt-1 text-xs text-gray-500">
-                                Avg: <%= contest.avgSolvedRating ? Math.round(contest.avgSolvedRating) : "-" %>
-                            </p>
+                <td class="px-6 py-5 text-center text-gray-700">
+                    <%= contest.duration %> min
+                </td>
 
-                        </td>
+                <td class="px-6 py-5 text-center text-gray-600">
+                    <%= contest.endedAt.toLocaleDateString() %>
+                </td>
 
-                        <td class="px-6 py-5 text-center">
+                <td class="px-6 py-5 text-center">
+                    <a
+                        href="/contest/history/<%= contest._id %>"
+                        class="font-medium text-gray-900 hover:underline"
+                    >
+                        View
+                    </a>
+                </td>
+            </tr>
 
-                            <span class="font-semibold text-gray-900">
-                                <%= contest.vpr %>
-                            </span>
-
-                        </td>
-
-                        <td class="px-6 py-5 text-center">
-
-                            <% if (contest.ratingChange > 0) { %>
-
-                                <span class="font-semibold text-green-600">
-                                    +<%= contest.ratingChange %>
-                                </span>
-
-                            <% } else if (contest.ratingChange < 0) { %>
-
-                                <span class="font-semibold text-red-600">
-                                    <%= contest.ratingChange %>
-                                </span>
-
-                            <% } else { %>
-
-                                <span class="text-gray-600">
-                                    0
-                                </span>
-
-                            <% } %>
-
-                        </td>
-
-                        <td class="px-6 py-5 text-center font-semibold text-gray-900">
-                            <%= contest.newRating %>
-                        </td>
-
-                        <td class="px-6 py-5 text-center text-gray-700">
-                            <%= contest.duration %> min
-                        </td>
-
-                        <td class="px-6 py-5 text-center text-gray-600">
-                            <%= contest.endedAt.toLocaleDateString() %>
-                        </td>
-
-                        <td class="px-6 py-5 text-center">
-
-                            <a href="/contest/history/<%= contest._id %>"
-                               class="font-medium text-gray-900 hover:underline">
-
-                                View
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                <% }) %>
-
-            </tbody>
-
-        </table>
+            <% }) %>
+        </tbody>
+    </table>
 
     <% } %>
-
 </div>

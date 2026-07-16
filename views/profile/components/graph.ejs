@@ -1,82 +1,62 @@
 <div class="bg-white border border-gray-200 rounded-xl p-8 mt-8">
-
     <div class="mb-8">
-
-        <h2 class="text-2xl font-semibold text-gray-900">
-            Rating History
-        </h2>
+        <h2 class="text-2xl font-semibold text-gray-900">Rating History</h2>
 
         <p class="mt-2 text-gray-500">
             Your virtual rating after each completed contest.
         </p>
-
     </div>
 
     <div class="h-96">
-
         <canvas id="ratingChart"></canvas>
-
     </div>
-
 </div>
 
 <script>
 
-const ctx = document.getElementById("ratingChart");
+    const ctx = document.getElementById("ratingChart");
 
-new Chart(ctx, {
+    new Chart(ctx, {
 
-    type: "line",
+        type: "line",
 
-    data: {
+        data: {
 
-        labels: <%- JSON.stringify(chartLabels) %>,
+            labels: <%- JSON.stringify(chartLabels) %>,
 
-        datasets: [{
+            datasets: [{
 
-            label: "Virtual Rating",
+                label: "Virtual Rating",
 
-            data: <%- JSON.stringify(chartRatings) %>,
+                data: <%- JSON.stringify(chartRatings) %>,
 
-            borderColor: "#111827",
+                borderColor: "#111827",
 
-            backgroundColor: "rgba(17,24,39,0.08)",
+                backgroundColor: "rgba(17,24,39,0.08)",
 
-            borderWidth: 2,
+                borderWidth: 2,
 
-            fill: true,
+                fill: true,
 
-            tension: 0.35,
+                tension: 0.35,
 
-            pointRadius: 4,
+                pointRadius: 4,
 
-            pointHoverRadius: 6
+                pointHoverRadius: 6
 
-        }]
-
-    },
-
-    options: {
-
-        responsive: true,
-
-        maintainAspectRatio: false,
-
-        plugins: {
-
-            legend: {
-
-                display: false
-
-            }
+            }]
 
         },
 
-        scales: {
+        options: {
 
-            x: {
+            responsive: true,
 
-                grid: {
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
 
                     display: false
 
@@ -84,13 +64,27 @@ new Chart(ctx, {
 
             },
 
-            y: {
+            scales: {
 
-                beginAtZero: false,
+                x: {
 
-                grid: {
+                    grid: {
 
-                    color: "#e5e7eb"
+                        display: false
+
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: false,
+
+                    grid: {
+
+                        color: "#e5e7eb"
+
+                    }
 
                 }
 
@@ -98,8 +92,5 @@ new Chart(ctx, {
 
         }
 
-    }
-
-});
-
+    });
 </script>

@@ -1,65 +1,43 @@
-
 const axios = require("axios");
 const User = require("../models/User");
 const Contest = require("../models/contest");
 const RatingHistory = require("../models/ratingHistory");
 const getProfilePage = async (req, res) => {
-
     try {
         const contestsPlayed = await Contest.countDocuments({
-
             user: req.user._id,
 
-            status: "Completed"
-
+            status: "Completed",
         });
 
         const solvedProblems = await Contest.aggregate([
-
             {
-
                 $match: {
-
                     user: req.user._id,
 
-                    status: "Completed"
-
-                }
-
+                    status: "Completed",
+                },
             },
 
             {
-
-                $unwind: "$problems"
-
+                $unwind: "$problems",
             },
 
             {
-
                 $match: {
-
-                    "problems.accepted": true
-
-                }
-
+                    "problems.accepted": true,
+                },
             },
 
             {
-
-                $count: "count"
-
-            }
-
+                $count: "count",
+            },
         ]);
 
         const ratingHistory = await RatingHistory.find({
-
-            user: req.user._id
-
+            user: req.user._id,
         }).sort({
-
-            createdAt: 1
-
+            createdAt: 1,
         });
 
         let chartLabels = ["Start"];
@@ -67,30 +45,22 @@ const getProfilePage = async (req, res) => {
         let chartRatings = [800];
 
         ratingHistory.forEach((history, index) => {
-
             chartLabels.push(`Contest ${index + 1}`);
 
             chartRatings.push(history.newRating);
-
         });
 
         res.render(
-
             "profile/home",
 
             {
-
                 user: req.user,
 
                 contestsPlayed,
 
-                solvedProblems:
-
-                    solvedProblems.length
-
-                        ? solvedProblems[0].count
-
-                        : 0,
+                solvedProblems: solvedProblems.length
+                    ? solvedProblems[0].count
+                    : 0,
 
                 chartLabels,
 
@@ -98,90 +68,58 @@ const getProfilePage = async (req, res) => {
 
                 success: req.query.success || null,
 
-                error: req.query.error || null
-
-            }
-
+                error: req.query.error || null,
+            },
         );
-
-    }
-
-    catch (error) {
-
+    } catch (error) {
         console.log(error);
 
         res.status(500).send(error.message);
-
     }
-
 };
 const validateCodeforcesHandle = async (req, res) => {
-
     try {
-
         const { handle } = req.body;
 
         if (!handle || !handle.trim()) {
-
             return res.redirect("/profile");
-
         }
-      
+
         const response = await axios.get(
-
-            `https://codeforces.com/api/user.info?handles=${handle}`
-
+            `https://codeforces.com/api/user.info?handles=${handle}`,
         );
 
         if (response.data.status !== "OK") {
-
             return res.redirect("/profile");
-
         }
 
         await User.findByIdAndUpdate(
-
             req.user._id,
 
             {
-
                 codeforcesHandle: handle.trim(),
 
-                cfVerified: true
-
-            }
-
+                cfVerified: true,
+            },
         );
 
         return res.redirect("/profile?success=verified");
-
-    }
-
-    catch (error) {
-
+    } catch (error) {
         await User.findByIdAndUpdate(
-
             req.user._id,
 
             {
-
                 cfVerified: false,
 
-                codeforcesHandle: ""
-
-            }
-
+                codeforcesHandle: "",
+            },
         );
 
         return res.redirect("/profile?error=invalid");
-
     }
-
 };
 
 module.exports = {
-
     getProfilePage,
-    validateCodeforcesHandle
-
+    validateCodeforcesHandle,
 };

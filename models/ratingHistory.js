@@ -1,75 +1,55 @@
 const mongoose = require("mongoose");
 
 const ratingHistorySchema = new mongoose.Schema(
-
     {
-
         user: {
-
             type: mongoose.Schema.Types.ObjectId,
 
             ref: "User",
 
-            required: true
-
+            required: true,
         },
 
         contest: {
-
             type: mongoose.Schema.Types.ObjectId,
 
             ref: "Contest",
 
-            required: true
-
+            required: true,
         },
 
         oldRating: {
-
             type: Number,
 
-            required: true
-
+            required: true,
         },
 
         newRating: {
-
             type: Number,
 
-            required: true
-
+            required: true,
         },
 
         ratingChange: {
-
             type: Number,
 
-            required: true
-
+            required: true,
         },
 
         vpr: {
-
             type: Number,
 
-            required: true
-
-        }
-
+            required: true,
+        },
     },
 
     {
-
-        timestamps: true
-
-    }
-
+        timestamps: true,
+    },
 );
 
 module.exports = mongoose.model(
-
     "RatingHistory",
 
-    ratingHistorySchema
-
+    ratingHistorySchema,
 );

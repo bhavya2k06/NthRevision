@@ -1,209 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
 
-<head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+        <title>CP Revision Tracker</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="popup.css" />
+    </head>
 
-    <title>CP Revision Tracker</title>
+    <body>
+        <div id="login-page">
+            <h2>CP Revision Tracker</h2>
 
-    <link
-        rel="stylesheet"
-        href="popup.css">
+            <p class="subtitle">Login to continue</p>
 
-</head>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required />
 
-<body>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                />
 
-    <div id="login-page">
+                <button type="submit">Login</button>
+            </form>
 
-        <h2>CP Revision Tracker</h2>
+            <p id="login-error" class="error"></p>
 
-        <p class="subtitle">
+            <p class="signup-text">
+                Don't have an account?
 
-            Login to continue
-
-        </p>
-
-        <form id="login-form">
-
-            <input
-                type="email"
-                id="email"
-                placeholder="Email"
-                required>
-
-            <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                required>
-
-            <button type="submit">
-
-                Login
-
-            </button>
-
-        </form>
-
-        <p
-            id="login-error"
-            class="error">
-
-        </p>
-
-        <p class="signup-text">
-
-            Don't have an account?
-
-            <a
-                href="#"
-                id="signup-link">
-
-                Create Account
-
-            </a>
-
-        </p>
-
-    </div>
-
-    <div
-        id="dashboard-page"
-        class="hidden">
-
-        <div class="header">
-
-            <h2>
-
-                Revision Tracker
-
-            </h2>
-
-            <button
-                id="logout-btn"
-                type="button">
-
-                Logout
-
-            </button>
-
-        </div>
-
-        <div class="problem-card">
-
-            <h3 id="problem-name">
-
-                Open a supported problem
-
-            </h3>
-
-            <p id="platform">
-
+                <a href="#" id="signup-link"> Create Account </a>
             </p>
+        </div>
 
-            <div id="tags">
+        <div id="dashboard-page" class="hidden">
+            <div class="header">
+                <h2>Revision Tracker</h2>
 
+                <button id="logout-btn" type="button">Logout</button>
             </div>
 
-        </div>
+            <div class="problem-card">
+                <h3 id="problem-name">Open a supported problem</h3>
 
-        <label>
+                <p id="platform"></p>
 
-            Revision Sheet
-
-        </label>
-
-        <div class="sheet-row">
-
-            <select id="sheet-select">
-
-            </select>
-
-            <button
-                id="new-sheet-btn"
-                type="button">
-
-                +
-
-            </button>
-
-        </div>
-
-        <label>
-
-            Hint
-
-        </label>
-
-        <textarea
-            id="hint"
-            placeholder="Write your revision hint..."></textarea>
-
-        <button
-            id="add-btn"
-            type="button">
-
-            Add to Revision Sheet
-
-        </button>
-
-        <p id="message">
-
-        </p>
-
-    </div>
-
-    <!-- Create Sheet Modal -->
-
-    <div
-        id="sheet-modal"
-        class="modal hidden">
-
-        <div class="modal-content">
-
-            <h3>
-
-                Create Revision Sheet
-
-            </h3>
-
-            <input
-                type="text"
-                id="sheet-name"
-                placeholder="Sheet name">
-
-            <div class="modal-actions">
-
-                <button
-                    id="cancel-sheet"
-                    type="button">
-
-                    Cancel
-
-                </button>
-
-                <button
-                    id="create-sheet"
-                    type="button">
-
-                    Create
-
-                </button>
-
+                <div id="tags"></div>
             </div>
 
+            <label> Revision Sheet </label>
+
+            <div class="sheet-row">
+                <select id="sheet-select"></select>
+
+                <button id="new-sheet-btn" type="button">+</button>
+            </div>
+
+            <label> Hint </label>
+
+            <textarea
+                id="hint"
+                placeholder="Write your revision hint..."
+            ></textarea>
+
+            <button id="add-btn" type="button">Add to Revision Sheet</button>
+
+            <p id="message"></p>
         </div>
 
-    </div>
+        <!-- Create Sheet Modal -->
 
-    <script src="popup.js"></script>
+        <div id="sheet-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Create Revision Sheet</h3>
 
-</body>
+                <input type="text" id="sheet-name" placeholder="Sheet name" />
 
+                <div class="modal-actions">
+                    <button id="cancel-sheet" type="button">Cancel</button>
+
+                    <button id="create-sheet" type="button">Create</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="popup.js"></script>
+    </body>
 </html>

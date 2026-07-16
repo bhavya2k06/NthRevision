@@ -1,169 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
 
-<head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+        <title><!= contest.contestName !></title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>
 
-    <title><%= contest.contestName %></title>
+        <link
+            href="https://fonts.googleapis.com/icon?family=Material+Icons"
+            rel="stylesheet"
+        />
+    </head>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <body class="bg-gray-100">
+        <div class="flex min-h-screen">
+            <%- include("../partials/sidebar") %>
 
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet">
+            <main class="flex-1 p-8">
+                <a
+                    href="/contest/history"
+                    class="inline-flex items-center gap-1 text-gray-600 hover:text-black mb-8"
+                >
+                    <span class="material-icons text-base"> arrow_back </span>
 
-</head>
+                    Back to History
+                </a>
 
-<body class="bg-gray-100">
+                <div class="bg-white border border-gray-200 rounded-xl p-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-3xl font-semibold text-gray-900">
+                                <%= contest.contestName %>
+                            </h1>
 
-<div class="flex min-h-screen">
+                            <p class="mt-2 text-gray-500">Contest summary</p>
+                        </div>
 
-    <%- include("../partials/sidebar") %>
+                        <span
+                            class="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-sm font-medium"
+                        >
+                            Completed
+                        </span>
+                    </div>
 
-    <main class="flex-1 p-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">Solved</p>
 
-        <a href="/contest/history"
-           class="inline-flex items-center gap-1 text-gray-600 hover:text-black mb-8">
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <%= contest.problems.filter(p =>
+                                p.accepted).length %> /
+                                <%= contest.problems.length %>
+                            </h2>
+                        </div>
 
-            <span class="material-icons text-base">
-                arrow_back
-            </span>
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">VPR</p>
 
-            Back to History
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <%= contest.vpr %>
+                            </h2>
+                        </div>
 
-        </a>
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">Rating Change</p>
 
-        <div class="bg-white border border-gray-200 rounded-xl p-8">
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <% if(contest.ratingChange > 0){ %>
 
-            <div class="flex items-center justify-between">
+                                <span class="text-green-600">
+                                    +<%= contest.ratingChange %>
+                                </span>
 
-                <div>
+                                <% } else if(contest.ratingChange < 0){ %>
 
-                    <h1 class="text-3xl font-semibold text-gray-900">
-                        <%= contest.contestName %>
-                    </h1>
+                                <span class="text-red-600">
+                                    <%= contest.ratingChange %>
+                                </span>
 
-                    <p class="mt-2 text-gray-500">
-                        Contest summary
-                    </p>
+                                <% } else { %>
 
+                                0
+
+                                <% } %>
+                            </h2>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">Current Rating</p>
+
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <%= contest.newRating %>
+                            </h2>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">
+                                Avg. Solved Rating
+                            </p>
+
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <%= Math.round(contest.avgSolvedRating) %>
+                            </h2>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <p class="text-sm text-gray-500">Duration</p>
+
+                            <h2 class="mt-2 text-3xl font-semibold">
+                                <%= contest.duration %> min
+                            </h2>
+                        </div>
+                    </div>
                 </div>
 
-                <span class="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 text-sm font-medium">
-                    Completed
-                </span>
-
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        Solved
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-                        <%= contest.problems.filter(p => p.accepted).length %> /
-                        <%= contest.problems.length %>
-                    </h2>
-
+                <div class="mt-8">
+                    <%- include("./components/reviewTable") %>
                 </div>
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        VPR
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-                        <%= contest.vpr %>
-                    </h2>
-
-                </div>
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        Rating Change
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-
-                        <% if(contest.ratingChange > 0){ %>
-
-                            <span class="text-green-600">
-                                +<%= contest.ratingChange %>
-                            </span>
-
-                        <% } else if(contest.ratingChange < 0){ %>
-
-                            <span class="text-red-600">
-                                <%= contest.ratingChange %>
-                            </span>
-
-                        <% } else { %>
-
-                            0
-
-                        <% } %>
-
-                    </h2>
-
-                </div>
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        Current Rating
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-                        <%= contest.newRating %>
-                    </h2>
-
-                </div>
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        Avg. Solved Rating
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-                        <%= Math.round(contest.avgSolvedRating) %>
-                    </h2>
-
-                </div>
-
-                <div class="border border-gray-200 rounded-lg p-5">
-
-                    <p class="text-sm text-gray-500">
-                        Duration
-                    </p>
-
-                    <h2 class="mt-2 text-3xl font-semibold">
-                        <%= contest.duration %> min
-                    </h2>
-
-                </div>
-
-            </div>
-
+            </main>
         </div>
-
-        <div class="mt-8">
-
-            <%- include("./components/reviewTable") %>
-
-        </div>
-
-    </main>
-
-</div>
-
-</body>
-
+    </body>
 </html>

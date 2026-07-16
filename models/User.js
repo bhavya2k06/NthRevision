@@ -1,11 +1,8 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
-
     {
-
         username: {
-
             type: String,
 
             required: true,
@@ -14,12 +11,10 @@ const userSchema = new mongoose.Schema(
 
             minlength: 3,
 
-            maxlength: 30
-
+            maxlength: 30,
         },
 
         email: {
-
             type: String,
 
             required: true,
@@ -28,60 +23,45 @@ const userSchema = new mongoose.Schema(
 
             lowercase: true,
 
-            trim: true
-
+            trim: true,
         },
 
         password: {
-
             type: String,
 
             required: true,
 
-            minlength: 6
-
+            minlength: 6,
         },
 
         codeforcesHandle: {
-
             type: String,
 
-            default: ""
-
+            default: "",
         },
 
         cfVerified: {
-
             type: Boolean,
 
-            default: false
-
+            default: false,
         },
 
         virtualRating: {
-
             type: Number,
 
-            default: 800
-
+            default: 800,
         },
 
         highestVirtualRating: {
-
             type: Number,
 
-            default: 800
-
-        }
-
+            default: 800,
+        },
     },
 
     {
-
-        timestamps: true
-
-    }
-
+        timestamps: true,
+    },
 );
 
 module.exports = mongoose.model("User", userSchema);

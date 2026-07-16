@@ -1,67 +1,60 @@
 const mongoose = require("mongoose");
 
 const revisionProblemSchema = new mongoose.Schema({
-
     platform: {
         type: String,
-        required: true
+        required: true,
     },
 
     title: {
         type: String,
-        required: true
+        required: true,
     },
 
     url: {
         type: String,
-        required: true
+        required: true,
     },
 
-    tags: [{
-        type: String
-    }],
+    tags: [
+        {
+            type: String,
+        },
+    ],
 
     hint: {
         type: String,
-        default: ""
-    }
-
+        default: "",
+    },
 });
 
-const revisionSheetSchema = new mongoose.Schema({
+const revisionSheetSchema = new mongoose.Schema(
+    {
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
 
-    user: {
+            ref: "User",
 
-        type: mongoose.Schema.Types.ObjectId,
+            required: true,
+        },
 
-        ref: "User",
+        name: {
+            type: String,
 
-        required: true
+            required: true,
 
+            trim: true,
+        },
+
+        problems: {
+            type: [revisionProblemSchema],
+
+            default: [],
+        },
     },
-
-    name: {
-
-        type: String,
-
-        required: true,
-
-        trim: true
-
+    {
+        timestamps: true,
     },
-
-    problems: {
-
-        type: [revisionProblemSchema],
-
-        default: []
-
-    }
-
-}, {
-
-    timestamps: true
-
-});
+);
 
 module.exports = mongoose.model("RevisionSheet", revisionSheetSchema);

@@ -1,85 +1,58 @@
 <div class="bg-white border border-gray-200 rounded-xl p-8 mt-8">
-
     <div class="flex items-center justify-between">
-
         <div>
-
             <h2 class="text-2xl font-semibold text-gray-900">
                 <%= contest.contestName %>
             </h2>
 
-            <p class="mt-2 text-gray-500">
-                Your contest is in progress.
-            </p>
-
+            <p class="mt-2 text-gray-500">Your contest is in progress.</p>
         </div>
 
-        <span class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium">
+        <span
+            class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium"
+        >
             Running
         </span>
-
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-
         <div class="border border-gray-200 rounded-lg p-5">
-
-            <p class="text-sm text-gray-500">
-                Time Left
-            </p>
+            <p class="text-sm text-gray-500">Time Left</p>
 
             <h2 id="contestTimer" class="mt-2 text-3xl font-semibold">
                 --:--:--
             </h2>
-
         </div>
 
         <div class="border border-gray-200 rounded-lg p-5">
-
-            <p class="text-sm text-gray-500">
-                Problems
-            </p>
+            <p class="text-sm text-gray-500">Problems</p>
 
             <h2 class="mt-2 text-3xl font-semibold">
                 <%= contest.problems.length %>
             </h2>
-
         </div>
 
         <div class="border border-gray-200 rounded-lg p-5">
-
-            <p class="text-sm text-gray-500">
-                Solved
-            </p>
+            <p class="text-sm text-gray-500">Solved</p>
 
             <h2 class="mt-2 text-3xl font-semibold">
                 <%= contest.problems.filter(p => p.accepted).length %>
             </h2>
-
         </div>
 
         <div class="border border-gray-200 rounded-lg p-5">
-
-            <p class="text-sm text-gray-500">
-                Duration
-            </p>
+            <p class="text-sm text-gray-500">Duration</p>
 
             <h2 class="mt-2 text-3xl font-semibold">
                 <%= contest.duration %> min
             </h2>
-
         </div>
-
     </div>
 
     <div class="overflow-hidden rounded-lg border border-gray-200 mt-8">
-
         <table class="w-full">
-
             <thead class="bg-gray-50">
-
                 <tr>
-
                     <th class="px-6 py-4 text-left">#</th>
 
                     <th class="px-6 py-4 text-left">Problem</th>
@@ -89,104 +62,76 @@
                     <th class="px-6 py-4 text-left">Status</th>
 
                     <th class="px-6 py-4 text-left">Link</th>
-
                 </tr>
-
             </thead>
 
             <tbody>
-
                 <% contest.problems.forEach((problem, index) => { %>
 
                 <tr class="border-t border-gray-200 hover:bg-gray-50">
+                    <td class="px-6 py-4"><%= index + 1 %></td>
+
+                    <td class="px-6 py-4 font-medium"><%= problem.name %></td>
+
+                    <td class="px-6 py-4"><%= problem.rating %></td>
 
                     <td class="px-6 py-4">
-                        <%= index + 1 %>
-                    </td>
-
-                    <td class="px-6 py-4 font-medium">
-                        <%= problem.name %>
-                    </td>
-
-                    <td class="px-6 py-4">
-                        <%= problem.rating %>
-                    </td>
-
-                    <td class="px-6 py-4">
-
                         <% if(problem.accepted){ %>
 
-                            <span class="text-green-600 font-medium">
-                                Accepted
-                            </span>
+                        <span class="text-green-600 font-medium">
+                            Accepted
+                        </span>
 
                         <% } else { %>
 
-                            <span class="text-gray-500">
-                                Pending
-                            </span>
+                        <span class="text-gray-500"> Pending </span>
 
                         <% } %>
-
                     </td>
 
                     <td class="px-6 py-4">
-
-                        <a href="<%= problem.url %>"
-                           target="_blank"
-                           class="text-gray-900 hover:underline">
-
+                        <a
+                            href="<%= problem.url %>"
+                            target="_blank"
+                            class="text-gray-900 hover:underline"
+                        >
                             Open
-
                         </a>
-
                     </td>
-
                 </tr>
 
                 <% }) %>
-
             </tbody>
-
         </table>
-
     </div>
 
     <div class="flex justify-end gap-4 mt-8">
-
         <form action="/contest/discard/<%= contest._id %>" method="POST">
-
             <button
-                class="px-6 py-3 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
-
+                class="px-6 py-3 rounded-lg border border-gray-300 hover:bg-gray-100 transition"
+            >
                 Discard
-
             </button>
-
         </form>
 
-        <form id="completeContestForm"
-              action="/contest/complete/<%= contest._id %>"
-              method="POST">
-
+        <form
+            id="completeContestForm"
+            action="/contest/complete/<%= contest._id %>"
+            method="POST"
+        >
             <button
-                class="px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition">
-
+                class="px-6 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition"
+            >
                 Finish Contest
-
             </button>
-
         </form>
-
     </div>
-
 </div>
 
 <script>
 
-window.CONTEST_START = "<%= contest.startedAt.toISOString() %>";
-window.CONTEST_DURATION = <%= contest.duration %>;
-
+    window.CONTEST_START = "<%= contest.startedAt.toISOString() %>";
+    window.CONTEST_DURATION = <%= contest.duration %>;
 </script>
 
 <script src="/js/timer.js"></script>

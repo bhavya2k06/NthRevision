@@ -1,55 +1,39 @@
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
-
     <div class="border-b border-gray-200 p-6">
-
         <div class="flex items-center justify-between">
-
             <div>
-
-                <h2 class="text-2xl font-semibold text-gray-900">
-                    Problems
-                </h2>
+                <h2 class="text-2xl font-semibold text-gray-900">Problems</h2>
 
                 <p class="mt-1 text-gray-500">
                     Save problems and keep your revision notes here.
                 </p>
-
             </div>
 
             <button
                 id="addProblemBtn"
-                class="px-5 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition">
-
+                class="px-5 py-3 rounded-lg bg-gray-900 text-white hover:bg-black transition"
+            >
                 Add Problem
-
             </button>
-
         </div>
 
         <div class="mt-6">
-
             <input
                 id="searchProblem"
                 type="text"
                 placeholder="Search problems..."
-                class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
-
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300"
+            />
         </div>
-
     </div>
 
     <div
         id="manualProblemCard"
-        class="hidden border-b border-gray-200 bg-gray-50 p-6">
-
-        <form
-            action="/revision/<%= sheet._id %>/problem/manual"
-            method="POST">
-
+        class="hidden border-b border-gray-200 bg-gray-50 p-6"
+    >
+        <form action="/revision/<%= sheet._id %>/problem/manual" method="POST">
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-
                 <div>
-
                     <label class="mb-2 block text-sm font-medium text-gray-700">
                         Problem URL
                     </label>
@@ -59,12 +43,11 @@
                         name="url"
                         required
                         placeholder="https://codeforces.com/..."
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
-
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                    />
                 </div>
 
                 <div>
-
                     <label class="mb-2 block text-sm font-medium text-gray-700">
                         Hint
                     </label>
@@ -73,250 +56,203 @@
                         type="text"
                         name="hint"
                         placeholder="Optional"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300">
-
+                        class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                    />
                 </div>
-
             </div>
 
             <div class="mt-6 flex justify-end gap-3">
-
                 <button
                     type="button"
                     id="cancelManual"
-                    class="rounded-lg border border-gray-300 px-5 py-3 hover:bg-gray-100 transition">
-
+                    class="rounded-lg border border-gray-300 px-5 py-3 hover:bg-gray-100 transition"
+                >
                     Cancel
-
                 </button>
 
                 <button
                     type="submit"
-                    class="rounded-lg bg-gray-900 px-5 py-3 text-white hover:bg-black transition">
-
+                    class="rounded-lg bg-gray-900 px-5 py-3 text-white hover:bg-black transition"
+                >
                     Add Problem
-
                 </button>
-
             </div>
-
         </form>
-
     </div>
 
     <div class="overflow-x-auto">
-
         <table class="w-full">
-
             <thead class="bg-gray-50">
-
                 <tr>
-
-                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                    <th
+                        class="px-6 py-4 text-left text-sm font-semibold text-gray-600"
+                    >
                         Problem
                     </th>
 
-                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                    <th
+                        class="px-6 py-4 text-left text-sm font-semibold text-gray-600"
+                    >
                         Platform
                     </th>
 
-                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                    <th
+                        class="px-6 py-4 text-left text-sm font-semibold text-gray-600"
+                    >
                         Tags
                     </th>
 
-                    <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">
+                    <th
+                        class="px-6 py-4 text-left text-sm font-semibold text-gray-600"
+                    >
                         Actions
                     </th>
-
                 </tr>
-
             </thead>
 
             <tbody>
+                <% sheet.problems.forEach(problem => { %>
 
-<% sheet.problems.forEach(problem => { %>
+                <tr
+                    class="problem-row border-t border-gray-200 hover:bg-gray-50"
+                    data-id="<%= problem._id %>"
+                    data-title="<%= problem.title %>"
+                >
+                    <td class="px-6 py-5">
+                        <p class="font-semibold text-gray-900">
+                            <%= problem.title %>
+                        </p>
+                    </td>
 
-<tr
-    class="problem-row border-t border-gray-200 hover:bg-gray-50"
-    data-id="<%= problem._id %>"
-    data-title="<%= problem.title %>">
+                    <td class="px-6 py-5">
+                        <span
+                            class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700"
+                        >
+                            <%= problem.platform %>
+                        </span>
+                    </td>
 
-    <td class="px-6 py-5">
+                    <td class="px-6 py-5">
+                        <div class="flex flex-wrap gap-2">
+                            <% problem.tags.forEach(tag => { %>
 
-        <p class="font-semibold text-gray-900">
-            <%= problem.title %>
-        </p>
+                            <span
+                                class="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-700"
+                            >
+                                <%= tag %>
+                            </span>
 
-    </td>
+                            <% }) %>
+                        </div>
+                    </td>
 
-    <td class="px-6 py-5">
+                    <td class="px-6 py-5">
+                        <div class="flex flex-wrap gap-2">
+                            <button
+                                class="viewHint rounded-lg border border-gray-300 px-4 py-2 hover:bg-gray-100 transition"
+                                data-id="<%= problem._id %>"
+                            >
+                                Hint
+                            </button>
 
-        <span class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
-            <%= problem.platform %>
-        </span>
+                            <button
+                                class="editHint rounded-lg border border-gray-300 px-4 py-2 hover:bg-gray-100 transition"
+                                data-id="<%= problem._id %>"
+                            >
+                                Edit
+                            </button>
 
-    </td>
+                            <a
+                                href="<%= problem.url %>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="rounded-lg bg-gray-900 px-4 py-2 text-white hover:bg-black transition"
+                            >
+                                Open
+                            </a>
 
-    <td class="px-6 py-5">
+                            <form
+                                action="/revision/<%= sheet._id %>/problem/<%= problem._id %>?_method=DELETE"
+                                method="POST"
+                            >
+                                <button>Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr id="hint-<%= problem._id %>" class="hidden bg-gray-50">
+                    <td colspan="4" class="px-6 py-6">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Hint</h3>
 
-        <div class="flex flex-wrap gap-2">
+                            <p
+                                id="hintText-<%= problem._id %>"
+                                class="mt-2 text-gray-600"
+                            >
+                                <%= problem.hint || "No hint added." %>
+                            </p>
 
-            <% problem.tags.forEach(tag => { %>
+                            <form
+                                action="/revision/<%= sheet._id %>/problem/<%= problem._id %>/hint?_method=PATCH"
+                                method="POST"
+                                id="editForm-<%= problem._id %>"
+                                class="hidden mt-5"
+                            >
+                                <textarea
+                                    name="hint"
+                                    rows="4"
+                                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                                >
+<%= problem.hint %></textarea>
 
-                <span class="rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-700">
+                                <div class="mt-4 flex justify-end gap-3">
+                                    <button
+                                        type="button"
+                                        class="cancelEdit rounded-lg border border-gray-300 px-5 py-2 hover:bg-gray-100 transition"
+                                        data-id="<%= problem._id %>"
+                                    >
+                                        Cancel
+                                    </button>
 
-                    <%= tag %>
+                                    <button
+                                        type="submit"
+                                        class="rounded-lg bg-gray-900 px-5 py-2 text-white hover:bg-black transition"
+                                    >
+                                        Save
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
 
-                </span>
-
-            <% }) %>
-
-        </div>
-
-    </td>
-
-    <td class="px-6 py-5">
-
-        <div class="flex flex-wrap gap-2">
-
-            <button
-                class="viewHint rounded-lg border border-gray-300 px-4 py-2 hover:bg-gray-100 transition"
-                data-id="<%= problem._id %>">
-
-                Hint
-
-            </button>
-
-            <button
-                class="editHint rounded-lg border border-gray-300 px-4 py-2 hover:bg-gray-100 transition"
-                data-id="<%= problem._id %>">
-
-                Edit
-
-            </button>
-
-            <a
-                href="<%= problem.url %>"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rounded-lg bg-gray-900 px-4 py-2 text-white hover:bg-black transition">
-
-                Open
-
-            </a>
-
-            <form
-                action="/revision/<%= sheet._id %>/problem/<%= problem._id %>/delete"
-                method="POST">
-
-                <button
-                    class="rounded-lg border border-gray-300 px-4 py-2 hover:bg-gray-100 transition">
-
-                    Delete
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </td>
-
-</tr>
-<tr
-    id="hint-<%= problem._id %>"
-    class="hidden bg-gray-50">
-
-    <td colspan="4" class="px-6 py-6">
-
-        <div>
-
-            <h3 class="font-semibold text-gray-900">
-                Hint
-            </h3>
-
-            <p
-                id="hintText-<%= problem._id %>"
-                class="mt-2 text-gray-600">
-
-                <%= problem.hint || "No hint added." %>
-
-            </p>
-
-            <form
-                action="/revision/<%= sheet._id %>/problem/<%= problem._id %>/hint"
-                method="POST"
-                id="editForm-<%= problem._id %>"
-                class="hidden mt-5">
-
-                <textarea
-                    name="hint"
-                    rows="4"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-300"><%= problem.hint %></textarea>
-
-                <div class="mt-4 flex justify-end gap-3">
-
-                    <button
-                        type="button"
-                        class="cancelEdit rounded-lg border border-gray-300 px-5 py-2 hover:bg-gray-100 transition"
-                        data-id="<%= problem._id %>">
-
-                        Cancel
-
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-gray-900 px-5 py-2 text-white hover:bg-black transition">
-
-                        Save
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </td>
-
-</tr>
-
-<% }) %>
-
+                <% }) %>
             </tbody>
-
         </table>
 
         <% if (sheet.problems.length === 0) { %>
 
-            <div class="flex flex-col items-center justify-center py-20">
+        <div class="flex flex-col items-center justify-center py-20">
+            <span class="material-icons text-6xl text-gray-300">
+                bookmark_border
+            </span>
 
-                <span class="material-icons text-6xl text-gray-300">
-                    bookmark_border
-                </span>
+            <h2 class="mt-5 text-2xl font-semibold text-gray-900">
+                No problems added
+            </h2>
 
-                <h2 class="mt-5 text-2xl font-semibold text-gray-900">
-                    No problems added
-                </h2>
+            <p class="mt-2 text-gray-500">
+                Add your first problem to start building this revision list.
+            </p>
 
-                <p class="mt-2 text-gray-500">
-                    Add your first problem to start building this revision list.
-                </p>
-
-                <button
-                    id="emptyAddProblemBtn"
-                    class="mt-8 rounded-lg bg-gray-900 px-6 py-3 text-white hover:bg-black transition">
-
-                    Add Problem
-
-                </button>
-
-            </div>
+            <button
+                id="emptyAddProblemBtn"
+                class="mt-8 rounded-lg bg-gray-900 px-6 py-3 text-white hover:bg-black transition"
+            >
+                Add Problem
+            </button>
+        </div>
 
         <% } %>
-
     </div>
-
 </div>
